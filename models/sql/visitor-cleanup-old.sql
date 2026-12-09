@@ -1,0 +1,2 @@
+DELETE FROM { TABLE }
+WHERE visit_date < CURDATE()

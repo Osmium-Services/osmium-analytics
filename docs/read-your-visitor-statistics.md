@@ -4,7 +4,7 @@ tags: analytics, visitors, traffic, top pages, referrers, devices, countries, hi
 page: admin/traffic/visits, admin/traffic/page-hits, admin/traffic/referrers, admin/settings/osmium-analytics
 ---
 
-**Osmium Analytics** counts visits to your site without cookies. It records page views, where visitors came from, device type and country. IP addresses are never stored.
+**Osmium Analytics** counts visits to your site without cookies. It records page views, where visitors came from, device type and country. IP addresses are never stored: to tell one visitor from another within a day it keeps only a one-way code that is thrown away the next day.
 
 ## The pages
 

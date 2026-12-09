@@ -1,0 +1,10 @@
+<?php // Included via ServiceThemeBlocks::render('body-end', [...]) near </body>. The script is a file in public/
+// (copied to assets/services/osmium-analytics/ on install), so the CSP's 'self' allows it and the stored copy
+// of a cached page carries the same tag. Reads the service's own setting directly. ?>
+<?php if (\Osmium\Services\OsmiumAnalytics\Models\AnalyticsSettings::get()['enabled']):
+    $base = '/assets/services/osmium-analytics';
+    $path = ($_SERVER['DOCUMENT_ROOT'] ?? '') . "{$base}/beacon.js";
+    $version = \is_file($path) ? '?v=' . \filemtime($path) : '';
+?>
+<script src="<?= $base ?>/beacon.js<?= $version ?>" defer></script>
+<?php endif; ?>
