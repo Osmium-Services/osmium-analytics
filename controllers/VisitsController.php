@@ -48,6 +48,8 @@ class VisitsController extends AdminController
      * Adds a friendly country name (e.g. "GB" -> "United Kingdom") using PHP's
      * intl/ICU region data - the stored country_code stays the compact,
      * stable aggregation key; the name is resolved only for display.
+     * @param list<array<string, mixed>> $countryBreakdown
+     * @return list<array<string, mixed>>
      */
     private function formatCountryBreakdown(array $countryBreakdown): array
     {

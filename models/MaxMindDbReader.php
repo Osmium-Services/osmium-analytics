@@ -163,6 +163,7 @@ class MaxMindDbReader
      * Decodes one self-describing data-section value at an absolute file
      * offset. Returns ['value' => mixed, 'next' => int] so callers reading a
      * sequence (map entries, array items) know where the next value starts.
+     * @return array{value: mixed, next: int}
      */
     private function decodeValueAt(int $offset): array
     {
@@ -198,6 +199,7 @@ class MaxMindDbReader
         };
     }
 
+    /** @return array{int, int} */
     private function decodeSize(int $controlByte, int $offset): array
     {
         $size = $controlByte & 0x1F;
@@ -218,6 +220,7 @@ class MaxMindDbReader
         return [$size, $offset + 3];
     }
 
+    /** @return array{value: mixed, next: int} */
     private function decodeString(int $offset, int $size): array
     {
         return [
@@ -226,6 +229,7 @@ class MaxMindDbReader
         ];
     }
 
+    /** @return array{value: mixed, next: int} */
     private function decodeMap(int $offset, int $pairCount): array
     {
         $map = [];
@@ -241,6 +245,7 @@ class MaxMindDbReader
         return ['value' => $map, 'next' => $offset];
     }
 
+    /** @return array{value: mixed, next: int} */
     private function decodeArray(int $offset, int $itemCount): array
     {
         $items = [];
@@ -260,6 +265,7 @@ class MaxMindDbReader
      * many extra bytes carry the value, each size tier has a fixed additive
      * offset, and the resolved value is an offset from the start of the data
      * section rather than the whole file.
+     * @return array{value: mixed, next: int}
      */
     private function decodePointer(int $controlByte, int $offset): array
     {
@@ -288,6 +294,7 @@ class MaxMindDbReader
         return ['value' => $resolved['value'], 'next' => $next];
     }
 
+    /** @return array<string, mixed> */
     private function readMetadata(): array
     {
         $markerPos = \strrpos($this->data, self::METADATA_MARKER);

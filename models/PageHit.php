@@ -35,6 +35,7 @@ class PageHit extends PageHitBase
 
     /**
      * Get stats summary for the last 30 days.
+     * @return array<string, mixed>
      */
     public function statsSummary(): array
     {
@@ -51,6 +52,7 @@ class PageHit extends PageHitBase
 
     /**
      * Get daily totals for the last 30 days (for graphing).
+     * @return list<array<string, mixed>>
      */
     public function dailyTotals(): array
     {
@@ -61,6 +63,7 @@ class PageHit extends PageHitBase
 
     /**
      * Get top 100 pages by hits over the last $days days.
+     * @return list<array<string, mixed>>
      */
     public function topPages(int $days = 30): array
     {

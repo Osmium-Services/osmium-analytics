@@ -74,6 +74,8 @@ class PageHitsController extends AdminController
 
     /**
      * Format a top page for display - pre-computes rank badges, dates, averages.
+     * @param array<string, mixed> $page
+     * @return array<string, mixed>
      */
     private function formatTopPage(array $page, int $rank): array
     {

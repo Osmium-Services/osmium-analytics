@@ -16,11 +16,13 @@ class ReferrerStats extends PageHitBase
         parent::__construct($database, 'page_hits');
     }
 
+    /** @return list<array<string, mixed>> */
     public function topList(): array
     {
         return $this->database->prepare($this->loadSqlFile('referrer-top-list.sql'))->resultset();
     }
 
+    /** @return list<array<string, mixed>> */
     public function dailyTotals(): array
     {
         return $this->database->prepare($this->loadSqlFile('referrer-daily-totals.sql'))->resultset();

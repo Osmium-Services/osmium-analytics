@@ -64,7 +64,10 @@ class AnalyticsSqlTest extends DatabaseTestCase
         )->execute();
     }
 
-    /** @return array<int, array<string, mixed>> this run's rows from a list that has a text column */
+    /**
+     * @param list<array<string, mixed>> $rows
+     * @return array<int, array<string, mixed>> this run's rows from a list that has a text column
+     */
     private function mine(array $rows, string $column): array
     {
         return \array_values(\array_filter($rows, fn(array $row): bool => \str_contains((string) $row[$column], $this->runTag)));

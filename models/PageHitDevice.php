@@ -32,6 +32,7 @@ class PageHitDevice extends PageHitBase
 
     /**
      * Device type breakdown for the last 30 days, most-hit first.
+     * @return list<array<string, mixed>>
      */
     public function breakdown(): array
     {

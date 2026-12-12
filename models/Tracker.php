@@ -73,6 +73,7 @@ class Tracker
         return $slug === '' ? '/' : '/' . $slug;
     }
 
+    /** @param array<string, mixed> $settings */
     private static function shouldTrack(string $pageUrl, array $settings): bool
     {
         if (\str_contains($pageUrl, '/action')) return false;

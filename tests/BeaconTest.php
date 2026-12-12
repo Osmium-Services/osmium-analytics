@@ -19,13 +19,17 @@ require_once __DIR__ . '/../models/Tracker.php';
  */
 final class BeaconTest extends DatabaseTestCase
 {
-    /** An Osmium stand-in whose page model knows the given slugs ('' is the home page) and nothing else */
+    /**
+     * An Osmium stand-in whose page model knows the given slugs ('' is the home page) and nothing else
+     * @param list<string> $knownSlugs
+     */
     private function site(array $knownSlugs, string $errorSlug = 'error'): object
     {
         $page = new class ($knownSlugs, $errorSlug) {
             public int $id = 0;
             public string $slug = '';
 
+            /** @param list<string> $known */
             public function __construct(private array $known, private string $errorSlug) {}
 
             public function find(string $location): string

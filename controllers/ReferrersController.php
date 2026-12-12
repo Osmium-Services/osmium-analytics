@@ -46,6 +46,10 @@ class ReferrersController extends AdminController
     // HELPERS
     // =====================================================================
 
+    /**
+     * @param array<string, mixed> $referrer
+     * @return array<string, mixed>
+     */
     private function formatReferrer(array $referrer, int $rank): array
     {
         $shouldShowMedal = $rank <= 3;

@@ -15,8 +15,10 @@ class AnalyticsSettings
     public const DEFAULT_RETENTION_YEARS = 5;
     public const RETENTION_OPTIONS = [1, 2, 3, 5, 10, 0]; // 0 = keep forever
 
+    /** @var array<string, mixed>|null */
     private static ?array $settings = null;
 
+    /** @return array<string, mixed> */
     public static function get(): array
     {
         if (self::$settings !== null) return self::$settings;
@@ -61,6 +63,7 @@ class AnalyticsSettings
         self::$settings = null;
     }
 
+    /** @return array<string, mixed> */
     private static function defaults(): array
     {
         return [

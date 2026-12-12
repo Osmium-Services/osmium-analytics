@@ -15,11 +15,20 @@ require_once __DIR__ . '/../models/AnalyticsMcp.php';
  */
 final class AnalyticsMcpTest extends TestCase
 {
+    /** @return array<string, mixed> */
     private function summary(): array
     {
         return ['totalHits' => 120, 'totalUniqueVisitors' => 80, 'uniquePages' => 9, 'todayHits' => 7];
     }
 
+    /**
+     * @param list<array<string, mixed>> $countries
+     * @param list<array<string, mixed>> $daily
+     * @param list<array<string, mixed>> $devices
+     * @param list<array<string, mixed>> $pages
+     * @param list<array<string, mixed>> $referrers
+     * @return array<string, mixed>
+     */
     private function shape(array $pages = [], array $referrers = [], array $countries = [], array $devices = [], array $daily = [], int $direct = 0): array
     {
         return AnalyticsMcp::shape($this->summary(), $daily, $pages, $referrers, $direct, $devices, $countries);
