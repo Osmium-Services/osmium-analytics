@@ -2,6 +2,7 @@
 
 namespace Osmium\Services\OsmiumAnalytics\Controllers;
 
+use Osmium\Core\Library\OsmiumPDO;
 use Osmium\Modules\Admin\Core\AdminController;
 use Osmium\Services\OsmiumAnalytics\Models\ReferrerStats;
 
@@ -16,7 +17,7 @@ class ReferrersController extends AdminController
 {
     public function index(): void
     {
-        $referrerStats = new ReferrerStats($this->osmium->dataSource);
+        $referrerStats = new ReferrerStats($this->database());
         $topReferrers = $referrerStats->topList();
         $stats = $referrerStats->summary();
         $dailyReferrals = $referrerStats->dailyTotals();
@@ -99,5 +100,16 @@ class ReferrersController extends AdminController
             'daysLabel' => $daysLabel,
             'referrerUrl' => $referrerUrl,
         ];
+    }
+
+    private function database(): OsmiumPDO
+    {
+        $database = $this->osmium->dataSource;
+        $isMissing = $database === null;
+        if ($isMissing) {
+            throw new \LogicException('Database is not available.');
+        }
+
+        return $database;
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Osmium\Services\OsmiumAnalytics\Models;
 
 use Osmium\Core\Library\IpAddress;
+use Osmium\Core\Library\OsmiumPDO;
 
 require_once __DIR__ . '/MaxMindDbReader.php';
 require_once __DIR__ . '/GeoCountryLookup.php';
@@ -47,7 +48,7 @@ class Tracker
             if (!self::shouldTrack($pageUrl, $settings)) return false;
 
             self::recordHit($osmium, $pageUrl, $referrer);
-            Retention::maybeRun($osmium->dataSource);
+            Retention::maybeRun(self::database($osmium));
 
             return true;
         } catch (\Throwable $e) {
@@ -68,8 +69,13 @@ class Tracker
         $isPath = $path !== '' && $path[0] === '/' && \strlen($path) <= 255 && !\str_contains($path, '?') && !\str_contains($path, '#');
         if (!$isPath) return null;
 
-        $page = $osmium->model->page;
-        $slug = $page->find($osmium->strings->trimSlashes($path)); // The same lookup core makes for a request (Osmium::findRequestedPage)
+        $models = $osmium->model;
+        $strings = $osmium->strings;
+        $servicesMissing = $models === null || $strings === null;
+        if ($servicesMissing) throw new \LogicException('Models and strings are not available.');
+
+        $page = $models->page;
+        $slug = $page->find($strings->trimSlashes($path)); // The same lookup core makes for a request (Osmium::findRequestedPage)
         $isRealPage = $page->load($slug) && $page->id > 0 && $page->slug !== 'error';
         if (!$isRealPage) return null;
 
@@ -92,7 +98,7 @@ class Tracker
     /** @param \Osmium\Core\Osmium $osmium */
     private static function recordHit(object $osmium, string $pageUrl, string $referrer): void
     {
-        $database = $osmium->dataSource;
+        $database = self::database($osmium);
 
         $referrerDomain = self::extractReferrerDomain($referrer);
         $isUniqueVisitor = self::isUniqueVisitor($osmium, $pageUrl, $referrerDomain);
@@ -131,7 +137,7 @@ class Tracker
         $countryCode = $geo->lookup($visitorIp);
         if ($countryCode === null) return;
 
-        (new PageHitCountry($osmium->dataSource))->record($countryCode);
+        (new PageHitCountry(self::database($osmium)))->record($countryCode);
     }
 
     /**
@@ -188,11 +194,21 @@ class Tracker
         $trustProxyHeaders = $osmium->config->site->trustProxyHeaders ?? false;
         $visitorIp = (new IpAddress())->getVisitorIP($trustProxyHeaders);
 
-        return (new PageHitVisitor($osmium->dataSource))->isFirstToday(
+        return (new PageHitVisitor(self::database($osmium)))->isFirstToday(
             ip: $visitorIp,
             userAgent: $_SERVER['HTTP_USER_AGENT'] ?? '',
             pageUrl: $pageUrl,
             referrerDomain: $referrerDomain,
         );
+    }
+
+    /** @param \Osmium\Core\Osmium $osmium */
+    private static function database(object $osmium): OsmiumPDO
+    {
+        $database = $osmium->dataSource;
+        $isMissing = $database === null;
+        if ($isMissing) throw new \LogicException('Database is not available.');
+
+        return $database;
     }
 }

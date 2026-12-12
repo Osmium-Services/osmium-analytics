@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Osmium\Services\OsmiumAnalytics\Controllers;
 
+use Osmium\Core\Library\OsmiumPDO;
 use Osmium\Modules\Admin\Core\AdminController;
 use Osmium\Services\OsmiumAnalytics\Models\GeoCountryLookup;
 use Osmium\Services\OsmiumAnalytics\Models\PageHit;
@@ -28,10 +29,10 @@ class VisitsController extends AdminController
      */
     public function index(): void
     {
-        $this->data['admin']['dailyTotals'] = (new PageHit($this->osmium->dataSource))->dailyTotals();
-        $this->data['admin']['deviceBreakdown'] = (new PageHitDevice($this->osmium->dataSource))->breakdown();
+        $this->data['admin']['dailyTotals'] = (new PageHit($this->database()))->dailyTotals();
+        $this->data['admin']['deviceBreakdown'] = (new PageHitDevice($this->database()))->breakdown();
         $this->data['admin']['countryBreakdown'] = $this->formatCountryBreakdown(
-            (new PageHitCountry($this->osmium->dataSource))->breakdown()
+            (new PageHitCountry($this->database()))->breakdown()
         );
         $this->data['admin']['geoAvailable'] = (new GeoCountryLookup())->isAvailable();
         $this->data['admin']['countryTop'] = \array_slice($this->data['admin']['countryBreakdown'], 0, 10);
@@ -62,5 +63,16 @@ class VisitsController extends AdminController
         unset($row);
 
         return $countryBreakdown;
+    }
+
+    private function database(): OsmiumPDO
+    {
+        $database = $this->osmium->dataSource;
+        $isMissing = $database === null;
+        if ($isMissing) {
+            throw new \LogicException('Database is not available.');
+        }
+
+        return $database;
     }
 }

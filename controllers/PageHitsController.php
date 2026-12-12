@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Osmium\Services\OsmiumAnalytics\Controllers;
 
+use Osmium\Core\Library\OsmiumPDO;
 use Osmium\Modules\Admin\Core\AdminController;
 use Osmium\Services\OsmiumAnalytics\Models\PageHit;
 
@@ -29,7 +30,7 @@ class PageHitsController extends AdminController
      */
     public function index(): void
     {
-        $hits = new PageHit($this->osmium->dataSource);
+        $hits = new PageHit($this->database());
         $days = $this->parseTopPagesDays();
         $topPages = $hits->topPages($days);
         $stats = $hits->statsSummary();
@@ -151,5 +152,16 @@ class PageHitsController extends AdminController
         }
 
         return "<span class=\"badge bg-label-secondary me-3\">{$rank}</span>";
+    }
+
+    private function database(): OsmiumPDO
+    {
+        $database = $this->osmium->dataSource;
+        $isMissing = $database === null;
+        if ($isMissing) {
+            throw new \LogicException('Database is not available.');
+        }
+
+        return $database;
     }
 }
