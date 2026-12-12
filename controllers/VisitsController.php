@@ -10,8 +10,6 @@ use Osmium\Services\OsmiumAnalytics\Models\PageHit;
 use Osmium\Services\OsmiumAnalytics\Models\PageHitCountry;
 use Osmium\Services\OsmiumAnalytics\Models\PageHitDevice;
 
- __DIR__ . '/../../../../core/library/MaxMindDbReader.php';
-
 /**
  * Visits controller - displays traffic trend, device, and country analytics.
  *

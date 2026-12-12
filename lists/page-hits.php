@@ -25,7 +25,7 @@ return [
                 'label' => 'Period',
                 'server' => true,
                 'param' => 'days',
-                'selected' => fn(array $context): ?string => (string) $context['topPagesDays'],
+                'selected' => fn(array $context): string => (string) $context['topPagesDays'],
                 'options' => fn(array $rows, array $context): array => \array_map(
                     fn(int $days): array => [$days, $days >= 365 && $days % 365 === 0
                         ? 'Last ' . ($days / 365) . ($days === 365 ? ' year' : ' years')

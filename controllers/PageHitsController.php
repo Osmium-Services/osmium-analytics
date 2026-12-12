@@ -117,7 +117,7 @@ class PageHitsController extends AdminController
             $badgeClass = match ($rank) {
                 1 => 'bg-warning',
                 2 => 'bg-secondary',
-                3 => 'bg-danger',
+                default => 'bg-danger',
             };
 
             $style = match ($rank) {
@@ -142,7 +142,7 @@ class PageHitsController extends AdminController
             $bgColor = match ($rank) {
                 1 => '#FFD700',
                 2 => '#A9A9A9',
-                3 => '#CD7F32',
+                default => '#CD7F32',
             };
 
             return "<span class=\"badge me-3\" style=\"background-color: {$bgColor} !important;\"><i class=\"bx bxs-medal\"></i></span>";
