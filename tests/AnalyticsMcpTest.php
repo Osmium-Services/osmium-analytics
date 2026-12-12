@@ -15,7 +15,7 @@ require_once __DIR__ . '/../models/AnalyticsMcp.php';
  */
 final class AnalyticsMcpTest extends TestCase
 {
-    /** @return array<string, mixed> */
+    /** @return array{totalHits: int, totalUniqueVisitors: int, uniquePages: int, todayHits: int} */
     private function summary(): array
     {
         return ['totalHits' => 120, 'totalUniqueVisitors' => 80, 'uniquePages' => 9, 'todayHits' => 7];
@@ -101,8 +101,10 @@ final class AnalyticsMcpTest extends TestCase
         ]);
 
         $this->assertSame(['google.com', '(unusual referrer)', '(unusual referrer)'], \array_column($shape['top_referrers'], 'website'));
-        $this->assertStringNotContainsString('ignore', \json_encode($shape));
-        $this->assertStringNotContainsString('script', \json_encode($shape));
+        $json = \json_encode($shape);
+        $this->assertIsString($json);
+        $this->assertStringNotContainsString('ignore', $json);
+        $this->assertStringNotContainsString('script', $json);
     }
 
     public function test_safeDomain_accepts_hostnames_and_refuses_everything_else(): void

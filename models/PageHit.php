@@ -35,7 +35,7 @@ class PageHit extends PageHitBase
 
     /**
      * Get stats summary for the last 30 days.
-     * @return array<string, mixed>
+     * @return array{totalHits: int, totalUniqueVisitors: int, uniquePages: int, todayHits: int}
      */
     public function statsSummary(): array
     {

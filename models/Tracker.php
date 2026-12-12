@@ -33,6 +33,7 @@ class Tracker
      * Records one visit. The path and referrer come from the visitor's browser, so the path is trusted only
      * when it is exactly the address of a real page: nothing else ever becomes a row.
      *
+     * @param \Osmium\Core\Osmium $osmium
      * @return bool true when a visit was recorded
      */
     public static function record(object $osmium, string $path, string $referrer): bool
@@ -59,6 +60,8 @@ class Tracker
     /**
      * The stored address ('/' or '/slug') when $path is a real page, else null. A deleted page, the error
      * page and anything the site has no page for are refused, so a made-up request cannot add rows.
+     *
+     * @param \Osmium\Core\Osmium $osmium
      */
     private static function realPageUrl(object $osmium, string $path): ?string
     {
@@ -86,6 +89,7 @@ class Tracker
         return true;
     }
 
+    /** @param \Osmium\Core\Osmium $osmium */
     private static function recordHit(object $osmium, string $pageUrl, string $referrer): void
     {
         $database = $osmium->dataSource;
@@ -113,6 +117,8 @@ class Tracker
 
     /**
      * Best-effort: does nothing until a GeoLite2-Country.mmdb file is in place (see GEOIP.md).
+     *
+     * @param \Osmium\Core\Osmium $osmium
      */
     private static function recordCountry(object $osmium): void
     {
@@ -176,6 +182,7 @@ class Tracker
         return $validHostname ? \mb_strtolower($referrerHost) : null;
     }
 
+    /** @param \Osmium\Core\Osmium $osmium */
     private static function isUniqueVisitor(object $osmium, string $pageUrl, ?string $referrerDomain): bool
     {
         $trustProxyHeaders = $osmium->config->site->trustProxyHeaders ?? false;

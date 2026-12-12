@@ -76,14 +76,14 @@ final class BeaconTest extends DatabaseTestCase
     {
         $site = $this->site(['', 'about']);
 
-        $this->assertFalse(Tracker::record($site, $path, ''));
+        $this->assertFalse(Tracker::record($site, $path, '')); // @phpstan-ignore argument.type (test double stands in for Osmium)
     }
 
     public function test_the_error_page_is_never_a_visit(): void
     {
         $site = $this->site(['', 'about', 'error']);
 
-        $this->assertFalse(Tracker::record($site, '/error/', ''));
+        $this->assertFalse(Tracker::record($site, '/error/', '')); // @phpstan-ignore argument.type (test double stands in for Osmium)
     }
 
     public function test_the_same_visitor_hashes_the_same_and_anything_different_hashes_apart(): void
