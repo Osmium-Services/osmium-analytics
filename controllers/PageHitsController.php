@@ -6,7 +6,10 @@ namespace Osmium\Services\OsmiumAnalytics\Controllers;
 
 use Osmium\Core\Library\OsmiumPDO;
 use Osmium\Modules\Admin\Core\AdminController;
+use Osmium\Modules\Admin\Core\ListView;
 use Osmium\Services\OsmiumAnalytics\Models\PageHit;
+
+require_once \Osmium\Core\Library\AdminPaths::path('core/ListView.php');
 
 /**
  * Page Hits controller - displays page hit analytics.
@@ -65,9 +68,9 @@ class PageHitsController extends AdminController
      */
     private function parseTopPagesDays(): int
     {
-        // Admin pages receive their query string via the session stash, not $_GET
-        $requestedDays = (int)$this->osmium->getStashedParam(key: 'days', default: self::TOP_PAGES_DEFAULT_DAYS);
+        $filters = ListView::rememberFilters(list: 'page-hits', keys: ['days']); // From core's stash, remembered
         $this->osmium->clearStashedQuerystring();
+        $requestedDays = (int)($filters['days'] ?? self::TOP_PAGES_DEFAULT_DAYS);
         $isOffered = \in_array(needle: $requestedDays, haystack: self::TOP_PAGES_DAY_RANGES, strict: true);
 
         return $isOffered ? $requestedDays : self::TOP_PAGES_DEFAULT_DAYS;
