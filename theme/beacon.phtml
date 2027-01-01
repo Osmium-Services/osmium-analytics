@@ -1,10 +1,15 @@
-<?php // Included via ServiceThemeBlocks::render('body-end', [...]) near </body>. The script is a file in public/
-// (copied to assets/services/osmium-analytics/ on install), so the CSP's 'self' allows it and the stored copy
-// of a cached page carries the same tag. Reads the service's own setting directly. ?>
-<?php if (\Osmium\Services\OsmiumAnalytics\Models\AnalyticsSettings::get()['enabled']):
-    $base = '/assets/services/osmium-analytics';
-    $path = ($_SERVER['DOCUMENT_ROOT'] ?? '') . "{$base}/beacon.js";
-    $version = \is_file($path) ? '?v=' . \filemtime($path) : '';
-?>
-<script src="<?= $base ?>/beacon.js<?= $version ?>" defer></script>
+<?php // Included via ServiceThemeBlocks::render('body-end', [...]) near </body>. Reports one visit per page load.
+// Reads nothing from, and stores nothing on, the visitor's device. A page served from the page cache never runs PHP,
+// so this is how it still gets counted; the cache gives the stored copy a fresh nonce. Written into the page, not a
+// file, so no public address names the service. Reads the service's own setting directly. ?>
+<?php if (\Osmium\Services\OsmiumAnalytics\Models\AnalyticsSettings::get()['enabled']): ?>
+<script nonce="<?= $cspNonce ?? '' ?>">
+window.fetch && fetch('/api/analytics-hit/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ path: location.pathname, referrer: document.referrer }),
+    keepalive: true,
+    credentials: 'same-origin'
+}).catch(function () {});
+</script>
 <?php endif; ?>

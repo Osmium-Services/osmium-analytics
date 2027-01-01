@@ -5,7 +5,7 @@ device type and visitor country. IP addresses are never stored. Sets no cookie a
 browser. Whether that needs consent is for the site owner to judge; this service makes no claim either way.
 
 - Admin pages sit in the Traffic group: Visits, Top Pages, Top Referrers. Settings live under Services.
-- Counts through a small beacon, not a hook: a `body-end` block loads `beacon.js`, which posts the page path and
+- Counts through a small beacon, not a hook: a `body-end` block puts a short script in the page, which posts the page path and
   referrer to `api/analytics-hit` once the page has loaded. A page served from the page cache never runs PHP,
   so the old `page.viewed` hook missed every cached visit (1.2.0). The route counts only a path that is
   exactly a real page, and skips bots, action endpoints, error pages and (setting) signed-in admins.
