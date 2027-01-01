@@ -7,7 +7,7 @@ and it needs a (free) personal account to download.
 ## Staging and live: automatic (per site)
 
 This template has no deploy workflows. A site that wants country data adds a step to its own
-`deploy-staging.yml` (see `examplesite`, `examplesite` or `examplesite`). That step downloads the database from
+`deploy-staging.yml`. That step downloads the database from
 MaxMind using the `MAXMIND_LICENSE_KEY` repo secret, caches it by ISO week (so a push in a new week fetches
 a fresh copy and other pushes reuse it, which keeps clear of MaxMind's daily download limit), and rsyncs it
 in. `deploy-live.yml` carries it over from staging with everything else. If the secret isn't set, or the
